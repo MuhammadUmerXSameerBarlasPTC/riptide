@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Honda & Amazon Partnership Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .tab-button.active {
+            background-color: #ee9b00;
+            color: white;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .kpi-card {
+            background-color: #005f73;
+            color: white;
+        }
+        .accent-bg { background-color: #ee9b00; }
+        .accent-text { color: #ee9b00; }
+        .primary-bg-dark { background-color: #005f73; }
+        .primary-text-dark { color: #005f73; }
+        .primary-bg-medium { background-color: #0a9396; }
+        .primary-text-medium { color: #0a9396; }
+        .primary-bg-light { background-color: #94d2bd; }
+        .primary-text-light { color: #94d2bd; }
+        .secondary-bg-light { background-color: #e9d8a6; }
+        .flow-arrow::after {
+            content: '➔';
+            font-size: 2rem;
+            color: #ee9b00;
+            line-height: 1;
+        }
+        .accordion-button {
+            transition: all 0.3s ease;
+        }
+        .accordion-button[aria-expanded="true"] .chevron {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-4xl md:text-6xl font-black primary-text-dark mb-4">Driving the Future of Auto Parts</h1>
+            <p class="text-xl md:text-2xl font-semibold primary-text-medium">Interactive Strategic Partnership: Honda & Amazon</p>
+        </header>
+
+        <div class="bg-white rounded-xl shadow-md p-4 mb-8">
+            <div role="tablist" class="flex flex-col md:flex-row justify-around gap-2 md:gap-4">
+                <button role="tab" aria-controls="tab-dashboard" id="tab-btn-dashboard" class="tab-button active flex-1 p-4 rounded-lg font-bold text-lg text-white bg-gray-500 transition-colors duration-300">Dashboard</button>
+                <button role="tab" aria-controls="tab-market-insights" id="tab-btn-market-insights" class="tab-button flex-1 p-4 rounded-lg font-bold text-lg text-white bg-gray-500 transition-colors duration-300">Market Insights</button>
+                <button role="tab" aria-controls="tab-strategy" id="tab-btn-strategy" class="tab-button flex-1 p-4 rounded-lg font-bold text-lg text-white bg-gray-500 transition-colors duration-300">Strategy & Promotions</button>
+                <button role="tab" aria-controls="tab-implementation" id="tab-btn-implementation" class="tab-button flex-1 p-4 rounded-lg font-bold text-lg text-white bg-gray-500 transition-colors duration-300">Implementation Plan</button>
+            </div>
+        </div>
+
+        <div id="tab-dashboard" role="tabpanel" class="tab-content">
+            <section id="kpis" class="mb-12">
+                <h2 class="text-3xl font-bold text-center mb-8 primary-text-dark">Quick Stats & Opportunity Snapshot</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="kpi-card rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-5xl md:text-6xl font-bold accent-text">$10.3B</h3>
+                        <p class="mt-2 font-semibold">Amazon's Auto Parts Sales (2022)</p>
+                    </div>
+                    <div class="kpi-card rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-5xl md:text-6xl font-bold accent-text">15.3%</h3>
+                        <p class="mt-2 font-semibold">Projected Market CAGR</p>
+                    </div>
+                    <div class="kpi-card rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-5xl md:text-6xl font-bold accent-text">57%</h3>
+                        <p class="mt-2 font-semibold">of Online Buyers are 25-40</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="tab-market-insights" role="tabpanel" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-center mb-8 primary-text-dark">Market Insights: The Evolving Landscape</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold text-center mb-4 primary-text-dark">Amazon's Automotive Sales Mix (2022)</h3>
+                    <p class="text-center text-sm text-gray-600 mb-4">The stacked bar chart below illustrates Amazon's dominant position in both aftermarket and OEM parts, providing a clear picture of the market Honda is entering.</p>
+                    <div class="chart-container">
+                        <canvas id="salesMixChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold text-center mb-4 primary-text-dark">Driving Force: Online Buyer Demographics</h3>
+                    <p class="text-center text-sm text-gray-600 mb-4">The donut chart highlights the critical importance of the 25-40 age group as the key digital-first customer segment for auto parts.</p>
+                    <div class="chart-container">
+                        <canvas id="demographicsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <section id="the-challenge" class="mt-8 bg-white p-8 rounded-xl shadow-md">
+                <h2 class="text-3xl font-bold text-center mb-8 primary-text-dark">Navigating a Complex Marketplace</h2>
+                <p class="max-w-3xl mx-auto text-center text-gray-600 mb-10">The online auto parts landscape presents significant hurdles for consumers, primarily the risk of counterfeit products and the frustration of incorrect fitment. Honda's partnership addresses these core issues.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="border-l-4 primary-border-light p-6 bg-red-50 rounded-r-lg">
+                        <h3 class="text-2xl font-bold text-red-800 mb-2">The Counterfeit Crisis</h3>
+                        <p class="text-4xl font-extrabold text-red-600 mb-3">90%</p>
+                        <p class="text-gray-700">of IPR seizures for counterfeit goods originate from China and Hong Kong, with e-commerce being a primary channel.</p>
+                    </div>
+                    <div class="border-l-4 primary-border-light p-6 bg-blue-50 rounded-r-lg">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-2">The Fitment Problem</h3>
+                        <p class="text-4xl font-extrabold text-blue-600 mb-3">~50%</p>
+                        <p class="text-gray-700">of all online auto part returns are due to incorrect fitment. This leads to high costs and customer dissatisfaction.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="tab-strategy" role="tabpanel" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-center mb-8 primary-text-dark">Strategy & Promotions</h2>
+            <section id="solution-flow" class="mb-12 bg-white p-8 rounded-xl shadow-md">
+                <h3 class="text-2xl font-bold text-center mb-8 primary-text-dark">The Honda-Amazon Solution: An Ecosystem of Trust</h3>
+                <p class="max-w-3xl mx-auto text-center text-gray-600 mb-12">By combining Honda's commitment to quality with Amazon's powerful platform tools, we create a seamless and trustworthy purchasing experience.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+                    <div class="text-center p-4 border-2 border-dashed primary-bg-light rounded-lg">
+                        <div class="text-5xl mb-2">🛡️</div>
+                        <h4 class="font-bold primary-text-dark">Honda Genuine Parts Exclusivity</h4>
+                    </div>
+                    <div class="flow-arrow hidden md:block"></div>
+                    <div class="text-5xl md:hidden my-4 transform rotate-90 flow-arrow"></div>
+                    <div class="text-center p-4 border-2 border-dashed primary-bg-light rounded-lg">
+                        <div class="text-5xl mb-2">🛠️</div>
+                        <h4 class="font-bold primary-text-dark">Amazon's Tech Suite (Part Finder & Garage)</h4>
+                    </div>
+                    <div class="flow-arrow hidden md:block"></div>
+                    <div class="text-5xl md:hidden my-4 transform rotate-90 flow-arrow"></div>
+                    <div class="text-center p-4 border-2 border-dashed primary-bg-light rounded-lg">
+                        <div class="text-5xl mb-2">✅</div>
+                        <h4 class="font-bold primary-text-dark">Guaranteed Authenticity (Brand Registry)</h4>
+                    </div>
+                </div>
+            </section>
+            <section id="promotions" class="bg-white p-8 rounded-xl shadow-md">
+                <h3 class="text-2xl font-bold text-center mb-8 primary-text-dark">Fueling Growth with Strategic Promotions</h3>
+                <p class="max-w-3xl mx-auto text-center text-gray-600 mb-10">A multi-pronged promotional strategy will drive customer acquisition, increase average order value, and expand market reach through targeted incentives.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div class="primary-bg-light p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">📦</div>
+                        <h4 class="font-bold text-lg primary-text-dark">Virtual Bundles</h4>
+                        <p class="text-sm text-gray-700">Increase order value by offering complementary parts together, like a filter and oil kit.</p>
+                    </div>
+                    <div class="primary-bg-light p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">🏷️</div>
+                        <h4 class="font-bold text-lg primary-text-dark">Targeted Coupons</h4>
+                        <p class="text-sm text-gray-700">Drive impulse buys and attract new customers with visible, clippable discounts.</p>
+                    </div>
+                    <div class="primary-bg-light p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">🤝</div>
+                        <h4 class="font-bold text-lg primary-text-dark">Affiliate Marketing</h4>
+                        <p class="text-sm text-gray-700">Leverage influencers with non-public promo codes to reach niche, engaged audiences.</p>
+                    </div>
+                    <div class="primary-bg-light p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">🏢</div>
+                        <h4 class="font-bold text-lg primary-text-dark">B2B Quantity Discounts</h4>
+                        <p class="text-sm text-gray-700">Serve professional mechanics and fleets with tiered pricing for bulk orders.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="tab-implementation" role="tabpanel" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-center mb-8 primary-text-dark">The Roadmap to Launch</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 mb-10">A phased implementation ensures a smooth and successful rollout, from initial setup to ongoing optimization and support.</p>
+            <div class="max-w-2xl mx-auto">
+                <div id="phase1-accordion" class="mb-4">
+                    <button class="accordion-button flex justify-between items-center w-full bg-white p-4 rounded-lg shadow-md font-bold text-lg primary-text-dark" aria-expanded="false" aria-controls="phase1-content">
+                        Phase 1: Onboarding & Setup
+                        <span class="chevron text-2xl font-bold primary-text-medium">&gt;</span>
+                    </button>
+                    <div id="phase1-content" class="p-4 bg-gray-100 rounded-b-lg hidden">
+                        <p class="text-sm text-gray-700">Formalize partnership, create seller account, enroll in Brand Registry, and define fulfillment strategy (FBA/FBM).</p>
+                    </div>
+                </div>
+                <div id="phase2-accordion" class="mb-4">
+                    <button class="accordion-button flex justify-between items-center w-full bg-white p-4 rounded-lg shadow-md font-bold text-lg primary-text-dark" aria-expanded="false" aria-controls="phase2-content">
+                        Phase 2: Catalog & Listing
+                        <span class="chevron text-2xl font-bold primary-text-medium">&gt;</span>
+                    </button>
+                    <div id="phase2-content" class="p-4 bg-gray-100 rounded-b-lg hidden">
+                        <p class="text-sm text-gray-700">Develop comprehensive product listings, meticulously integrate all fitment data, and build out A+ Content.</p>
+                    </div>
+                </div>
+                <div id="phase3-accordion" class="mb-4">
+                    <button class="accordion-button flex justify-between items-center w-full bg-white p-4 rounded-lg shadow-md font-bold text-lg primary-text-dark" aria-expanded="false" aria-controls="phase3-content">
+                        Phase 3: Marketing Execution
+                        <span class="chevron text-2xl font-bold primary-text-medium">&gt;</span>
+                    </button>
+                    <div id="phase3-content" class="p-4 bg-gray-100 rounded-b-lg hidden">
+                        <p class="text-sm text-gray-700">Launch promotional campaigns: bundles, coupons, affiliate partnerships, and B2B outreach.</p>
+                    </div>
+                </div>
+                <div id="phase4-accordion" class="mb-4">
+                    <button class="accordion-button flex justify-between items-center w-full bg-white p-4 rounded-lg shadow-md font-bold text-lg primary-text-dark" aria-expanded="false" aria-controls="phase4-content">
+                        Phase 4: Logistics & Compliance
+                        <span class="chevron text-2xl font-bold primary-text-medium">&gt;</span>
+                    </button>
+                    <div id="phase4-content" class="p-4 bg-gray-100 rounded-b-lg hidden">
+                        <p class="text-sm text-gray-700">Manage inventory, ensure packaging standards, and adhere to all legal and safety regulations.</p>
+                    </div>
+                </div>
+                <div id="phase5-accordion" class="mb-4">
+                    <button class="accordion-button flex justify-between items-center w-full bg-white p-4 rounded-lg shadow-md font-bold text-lg primary-text-dark" aria-expanded="false" aria-controls="phase5-content">
+                        Phase 5: Support & Optimization
+                        <span class="chevron text-2xl font-bold primary-text-medium">&gt;</span>
+                    </button>
+                    <div id="phase5-content" class="p-4 bg-gray-100 rounded-b-lg hidden">
+                        <p class="text-sm text-gray-700">Monitor performance analytics, manage customer service and returns, and continuously improve the strategy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center p-8 mt-12 primary-bg-dark text-white">
+        <p class="font-bold">Honda & Amazon: Engineering a new standard for online automotive retail.</p>
+    </footer>
+
+    <script>
+        function wrapLabel(label, maxWidth) {
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).length > maxWidth) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = currentLine ? currentLine + ' ' + word : word;
+                }
+            });
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const sharedChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#005f73',
+                        font: {
+                            weight: 'bold'
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: '#005f73',
+                    titleFont: {
+                        size: 14,
+                        weight: 'bold'
+                    },
+                    bodyFont: {
+                        size: 12
+                    },
+                    padding: 10,
+                    cornerRadius: 4
+                }
+            }
+        };
+
+        const salesMixCtx = document.getElementById('salesMixChart').getContext('2d');
+        new Chart(salesMixCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Automotive Parts & Accessories', 'OEM Replacement Parts'],
+                datasets: [
+                    {
+                        label: 'Reselling',
+                        data: [8.3, 0],
+                        backgroundColor: '#0a9396',
+                        borderColor: '#005f73',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'OEM',
+                        data: [0, 1.9],
+                        backgroundColor: '#ee9b00',
+                        borderColor: '#ca6702',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                ...sharedChartOptions,
+                scales: {
+                    x: {
+                        stacked: true,
+                        title: {
+                            display: true,
+                            text: 'Sales Segment',
+                            color: '#005f73'
+                        }
+                    },
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Sales (in Billions $)',
+                            color: '#005f73'
+                        }
+                    }
+                }
+            }
+        });
+
+        const demographicsCtx = document.getElementById('demographicsChart').getContext('2d');
+        new Chart(demographicsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Age 25-40 (Digital Natives)', 'Other Age Groups'],
+                datasets: [{
+                    label: 'Online Car Part Sales',
+                    data: [57, 43],
+                    backgroundColor: ['#ee9b00', '#0a9396'],
+                    borderColor: ['#ffffff', '#ffffff'],
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                ...sharedChartOptions,
+                cutout: '60%'
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+            const accordions = document.querySelectorAll('.accordion-button');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active', 'accent-bg', 'text-white'));
+                    tab.classList.add('active', 'accent-bg', 'text-white');
+                    contents.forEach(content => content.classList.add('hidden'));
+                    const targetTabId = tab.getAttribute('aria-controls');
+                    document.getElementById(targetTabId).classList.remove('hidden');
+                });
+            });
+
+            accordions.forEach(accordion => {
+                accordion.addEventListener('click', () => {
+                    const content = accordion.nextElementSibling;
+                    const isExpanded = accordion.getAttribute('aria-expanded') === 'true';
+                    accordion.setAttribute('aria-expanded', !isExpanded);
+                    if (isExpanded) {
+                        content.classList.add('hidden');
+                    } else {
+                        content.classList.remove('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
